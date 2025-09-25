@@ -4,25 +4,20 @@ import {useState} from 'react'
 
 function App() {
     const [isLightOn, setIsLightOn] = useState(false);
+    console.log(isLightOn)
 
-    const toggleLightOn = () => {
-        setIsLightOn(prevState => {
-            const newState = !prevState;
-            console.log("Licht aan", newState);
-            return newState;
-
-        })
-    }
 
 
     return (
-        <main className={isLightOn ? 'on' : 'off'}>
+        <main className={isLightOn === false ? 'on' : 'off'}>
             <section>
                 <div className="dot"></div>
-                <button type="button" onClick={toggleLightOn}>Turn on/off</button>
+                <button type="button" onClick={()=> setIsLightOn(!isLightOn)}>
+                    {isLightOn === true ? 'Turn on' : 'Turn off'}
+                </button>
             </section>
         </main>
-    );
+    )
 }
 
 export default App;
